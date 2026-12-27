@@ -3,14 +3,16 @@ Summary(pl.UTF-8):	Słownik niandża dla aspella
 Name:		aspell-ny
 Version:	0.01
 %define	subv	0
-Release:	3
+Release:	4
 License:	GPL v2+
 Group:		Applications/Text
-Source0:	http://ftp.gnu.org/gnu/aspell/dict/ny/aspell5-ny-%{version}-%{subv}.tar.bz2
+Source0:	https://ftp.gnu.org/gnu/aspell/dict/ny/aspell5-ny-%{version}-%{subv}.tar.bz2
 # Source0-md5:	856906a424fcbc50cc925d692d294215
 URL:		http://aspell.sourceforge.net/
-BuildRequires:	aspell >= 2:0.50.0
-Requires:	aspell >= 2:0.50.0
+# first release with dictionary hashes independent of size_t
+BuildRequires:	aspell >= 3:0.60.8.3-2
+BuildRequires:	which
+Requires:	aspell >= 3:0.60.8.3-2
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
